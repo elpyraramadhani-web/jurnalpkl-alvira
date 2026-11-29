@@ -1,4 +1,5 @@
 import { supabaseAdmin } from "@/lib/supabase-admin";
+import "server-only";
 import type { BarisJurnal, BarisRekap, Jurnal, Siswa, SiswaAdmin, Status } from "@/data/tipe";
 
 const KOLOM_SISWA = "id, nama, kelas, tempat_pkl, pembimbing";

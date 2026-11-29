@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import Link from "next/link";
 import { ambilJurnalSiswa } from "@/data/ambil";
 import { pastikanMurid } from "@/lib/sesi";
@@ -18,8 +17,7 @@ function Kartu({ judul, nilai }: { judul: string; nilai: number }) {
   );
 }
 
-// bagian yang membaca cookie, URL, dan database
-async function IsiJurnal({ searchParams }: { searchParams: Params }) {
+export default async function Jurnal({ searchParams }: { searchParams: Params }) {
   const siswaId = await pastikanMurid();
   const { info } = await searchParams;
   const daftar = await ambilJurnalSiswa(siswaId);
@@ -29,7 +27,14 @@ async function IsiJurnal({ searchParams }: { searchParams: Params }) {
   const revisi = daftar.filter((j) => j.status === "revisi").length;
 
   return (
-    <>
+    <div>
+      <div className="mb-5 flex items-center">
+        <h1 className="flex-1 text-2xl font-bold">Jurnal Saya</h1>
+        <Link href="/jurnal/baru" className="rounded bg-blue-600 px-4 py-2 text-sm text-white hover:bg-blue-700">
+          + Jurnal baru
+        </Link>
+      </div>
+
       {typeof info === "string" && (
         <p className="mb-4 rounded bg-green-100 px-3 py-2 text-green-800">{info}</p>
       )}
@@ -94,22 +99,6 @@ async function IsiJurnal({ searchParams }: { searchParams: Params }) {
           </table>
         </div>
       )}
-    </>
-  );
-}
-
-export default function Jurnal({ searchParams }: { searchParams: Params }) {
-  return (
-    <div>
-      <div className="mb-5 flex items-center">
-        <h1 className="flex-1 text-2xl font-bold">Jurnal Saya</h1>
-        <Link href="/jurnal/baru" className="rounded bg-blue-600 px-4 py-2 text-sm text-white hover:bg-blue-700">
-          + Jurnal baru
-        </Link>
-      </div>
-      <Suspense fallback={<p className="text-slate-500">Memuat jurnal...</p>}>
-        <IsiJurnal searchParams={searchParams} />
-      </Suspense>
     </div>
   );
 }

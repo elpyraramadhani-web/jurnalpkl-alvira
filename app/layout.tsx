@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   description: "Jurnal harian praktik kerja lapangan.",
 };
 
-// membaca cookie di server, lalu menyerahkan peran ke Navbar
+// membaca cookie di server, lalu menyerahkan peran dan nama ke Navbar
 async function NavbarSesi() {
   const toples = await cookies();
   if ((await bacaToken(toples.get(COOKIE_ADMIN)?.value, "admin")) !== null) {

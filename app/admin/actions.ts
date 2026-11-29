@@ -1,6 +1,6 @@
 "use server";
 import { revalidatePath } from "next/cache";
-import { permanentRedirect, redirect } from "next/navigation";
+import { redirect } from "next/navigation";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { pastikanAdmin } from "@/lib/sesi";
 import { buatKode } from "@/lib/kode";
@@ -26,7 +26,7 @@ export async function nilaiJurnal(formData: FormData) {
     const catatan = String(formData.get("catatan") ?? "").trim();
     const kembali = String(formData.get("kembali") ?? "")
 
-    if (!Number.isInteger(id) || (aksi !== "setujui" && aksi !== "revisi")) {
+    if (!Number.isInteger(id) || id <= 0 || (aksi !== "setujui" && aksi !== "revisi")) {
         kembaliDengan(kembali, "galat", "Permintaan tidak valid");
     }
     if (aksi === "revisi" && (catatan.length < 5 || catatan.length > 300)) {
@@ -78,7 +78,7 @@ export async function tambahSiswa(
 
     const galat: HasilSiswa["galat"] = {};
     if (isian.nama.length < 3 || isian.nama.length > 40) galat.nama = "Nama 3 sampai 40 huruf";
-    if (isian.kelas.length < 2 || isian.kelas.length > 20) galat.kelas = " Kelas 2 smapai 20 huruf";
+    if (isian.kelas.length < 2 || isian.kelas.length > 20) galat.kelas = " Kelas 2 sampai 20 huruf";
     if (isian.tempat_pkl.length < 2 || isian.tempat_pkl.length > 60) {
         galat.tempat_pkl= "Tempat PKL 2 sampai 60 huruf";
     }
@@ -103,7 +103,7 @@ export async function tambahSiswa(
 export async function hapusSiswa(formData: FormData) {
   await pastikanAdmin();
   const id = Number(formData.get("id"));
-  if (!Number.isInteger(id)) kembaliDengan("/admin/siswa", "galat", "Permintaan tidak valid.");
+  if (!Number.isInteger(id) || id <= 0) kembaliDengan("/admin/siswa", "galat", "Permintaan tidak valid.");
 
   const { error } = await supabaseAdmin.from("siswa").delete().eq("id", id);
   if (error) {
