@@ -6,6 +6,7 @@ import Navbar from "@/components/Navbar";
 import { ambilSiswa } from "@/data/ambil";
 import { COOKIE_ADMIN, COOKIE_MURID, bacaToken } from "@/lib/token";
 import "./globals.css";
+import KerangkaNavbar from "@/components/KerangkaNavbar";
 
 const poppins = localFont({
   src: [
@@ -48,3 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     </html>
   );
 }
+
+<Suspense fallback={<KerangkaNavbar />}>
+  <NavbarSesi />
+</Suspense>

@@ -1,5 +1,6 @@
 "use client";
 import { useActionState } from "react";
+import Link from "next/link";
 
 export type HasilForm = { pesan: string};
 
@@ -37,6 +38,9 @@ export default function FormMasuk({
                 >
                     {sedangKirim ? "Memeriksa..." : "Masuk"}
                 </button>
+                    <Link href="/" className="block text-center text-sm text-blue-700 underline">
+                        Kembali ke beranda
+                    </Link>
         </form>
     )
 }

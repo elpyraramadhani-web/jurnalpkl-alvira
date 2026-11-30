@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { keluarMurid } from "@/app/masuk/actions";
 import { keluarAdmin } from "@/app/login/actions";
+import { adaNavbar } from "@/lib/navigasi";
 
 export type PeranNav = "pengunjung" | "murid" | "admin";
 
@@ -33,17 +34,21 @@ export default function Navbar({ peran, nama }: { peran: PeranNav; nama?: string
     const menu = menuPeran[peran];
     const baris = useRef<HTMLDivElement>(null);
 
-    // menu yang menyala: alamat yang paling cocok (paling panjang),
-    // jadi /jurnal tidak ikut menyala saat membuka /jurnal/baru
+
     const aktif = menu
         .filter((m) => pathname === m.href || (m.href !== "/" && pathname.startsWith(m.href + "/")))
         .sort((a, b) => b.href.length - a.href.length)[0]?.href;
 
-    // saat pindah halaman, geser baris supaya menu yang aktif terlihat
     useEffect(() => {
         const tautan = baris.current?.querySelector<HTMLElement>('[aria-current="page"]');
         tautan?.scrollIntoView({ inline: "center", block: "nearest" });
     }, [pathname]);
+
+     useEffect(() => {
+        const tautan = baris.current?.querySelector<HTMLElement>('[aria-current="page"]');
+        tautan?.scrollIntoView({ inline: "center", block: "nearest" });
+    }, [pathname]);
+    if (!adaNavbar(pathname)) return null;
 
     const keluar = peran === "murid" ? keluarMurid : peran === "admin" ? keluarAdmin : null;
 
