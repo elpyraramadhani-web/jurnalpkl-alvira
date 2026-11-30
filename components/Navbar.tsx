@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { keluarMurid } from "@/app/masuk/actions";
 import { keluarAdmin } from "@/app/login/actions";
@@ -30,6 +31,7 @@ const beranda: Record<PeranNav, string> = { pengunjung: "/", murid: "/dasbor", a
 export default function Navbar({ peran, nama }: { peran: PeranNav; nama?: string }) {
     const pathname = usePathname();
     const menu = menuPeran[peran];
+    const baris = useRef<HTMLDivElement>(null);
 
     // menu yang menyala: alamat yang paling cocok (paling panjang),
     // jadi /jurnal tidak ikut menyala saat membuka /jurnal/baru
@@ -37,37 +39,52 @@ export default function Navbar({ peran, nama }: { peran: PeranNav; nama?: string
         .filter((m) => pathname === m.href || (m.href !== "/" && pathname.startsWith(m.href + "/")))
         .sort((a, b) => b.href.length - a.href.length)[0]?.href;
 
+    // saat pindah halaman, geser baris supaya menu yang aktif terlihat
+    useEffect(() => {
+        const tautan = baris.current?.querySelector<HTMLElement>('[aria-current="page"]');
+        tautan?.scrollIntoView({ inline: "center", block: "nearest" });
+    }, [pathname]);
+
+    const keluar = peran === "murid" ? keluarMurid : peran === "admin" ? keluarAdmin : null;
+
     return (
-        <nav className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b bg-white px-6 py-3">
-            <Link href={beranda[peran]} className="flex items-center gap-2 text-lg font-bold text-blue-600">
-                <span className="grid h-8 w-8 place-items-center rounded-lg bg-blue-600 text-white">J</span>
-                {peran === "admin" ? "Panel Admin" : "Jurnal PKL"}
-            </Link>
-            {menu.map((m) => (
-                <Link
-                    key={m.href}
-                    href={m.href}
-                    className={m.href === aktif
-                        ? "font-semibold text-blue-600"
-                        : "text-slate-600 hover:text-blue-600"}
+        <header className="border-b bg-white">
+            <nav aria-label="Navigasi utama" className="mx-auto max-w-5xl px-4 sm:px-6">
+                <div
+                    ref={baris}
+                    className="flex h-14 items-center gap-6 overflow-x-auto overflow-y-hidden whitespace-nowrap text-sm [scrollbar-width:thin]"
                 >
-                    {m.teks}
-                </Link>
-            ))}
-            <span className="flex-1" />
-            {peran === "murid" && (
-                <>
-                    <span className="text-slate-600">{nama ?? "Murid"}</span>
-                    <form action={keluarMurid}>
-                        <button className="rounded border px-3 py-1 hover:bg-slate-100">Keluar</button>
-                    </form>
-                </>
-            )}
-            {peran === "admin" && (
-                <form action={keluarAdmin}>
-                    <button className="rounded border px-3 py-1 hover:bg-slate-100">Keluar</button>
-                </form>
-            )}
-        </nav>
+                    <Link
+                        href={beranda[peran]}
+                        className="flex shrink-0 items-center gap-2 text-lg font-bold text-blue-600"
+                    >
+                        <span className="grid h-8 w-8 place-items-center rounded-lg bg-blue-600 text-white">J</span>
+                        {peran === "admin" ? "Panel Admin" : "Jurnal PKL"}
+                    </Link>
+
+                    {menu.map((m) => (
+                        <Link
+                            key={m.href}
+                            href={m.href}
+                            aria-current={m.href === aktif ? "page" : undefined}
+                            className={`shrink-0 ${m.href === aktif
+                                ? "font-semibold text-blue-600"
+                                : "text-slate-600 hover:text-blue-600"}`}
+                        >
+                            {m.teks}
+                        </Link>
+                    ))}
+
+                    <span className="flex-1" />
+
+                    {peran === "murid" && <span className="shrink-0 text-slate-600">{nama ?? "Murid"}</span>}
+                    {keluar && (
+                        <form action={keluar} className="shrink-0">
+                            <button className="rounded border px-3 py-1 hover:bg-slate-100">Keluar</button>
+                        </form>
+                    )}
+                </div>
+            </nav>
+        </header>
     );
 }

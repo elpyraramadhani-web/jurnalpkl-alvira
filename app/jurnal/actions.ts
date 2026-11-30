@@ -44,7 +44,7 @@ export async function simpanJurnal(
     }
 
     revalidatePath("/jurnal");
-    redirect("/jurnal?info=" + encodeURIComponent("Jurnal tersimpan"))
+    redirect("/jurnal?info=" + encodeURIComponent("Jurnal tersimpan."));
 }
 
 export async function ubahJurnal(
@@ -84,5 +84,5 @@ export async function ubahJurnal(
        if (!data) return {pesan: TERKUNCI, galat: {}, isian};
 
        revalidatePath("/jurnal");
-       redirect("jurnal?info=" + encodeURIComponent("Perubahan disimpan"))
+       redirect("/jurnal?info=" + encodeURIComponent("Perubahan disimpan."));
 }

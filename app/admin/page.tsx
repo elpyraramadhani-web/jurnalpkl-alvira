@@ -85,7 +85,6 @@ export default async function Admin({ searchParams }: { searchParams: Params }) 
           ))}
         </select>
         <button className="rounded bg-blue-600 px-4 py-2 text-sm text-white hover:bg-blue-700">Saring</button>
-        <Link href="/admin" className="text-sm text-slate-600 underline">Atur ulang</Link>
       </form>
 
       {daftar.length === 0 ? (
