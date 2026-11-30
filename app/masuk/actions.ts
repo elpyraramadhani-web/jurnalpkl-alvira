@@ -21,7 +21,7 @@ export async function masukMurid(_sebelum: HasilMasuk,formData: FormData,): Prom
         path: "/",
         maxAge: UMUR_SESI
     });
-    redirect("/jurnal")
+    redirect("/dasbor")
 }
 
 export async function keluarMurid() {

@@ -17,6 +17,11 @@ function geser(tanggal: string, hari: number){
     return d.toISOString().slice(0, 10);
 }
 
+export function tujuhHari(): string[] {
+  const akhir = hariIni();
+  return Array.from({ length: 7 }, (_, i) => geser(akhir, i - 6));
+}
+
 export function batasTanggal() {
     const max = hariIni();
     return { min: geser(max, -7), max};

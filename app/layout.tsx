@@ -36,7 +36,7 @@ async function NavbarSesi() {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="id">
-      <body className={`${poppins.className} flex min-h-screen flex-col bg-slate-50 text-slate-800`}>
+      <body className={`${poppins.className} flex min-h-screen flex-col overflow-x-hidden bg-slate-50 text-slate-800`}>
         <Suspense fallback={<div className="h-14 border-b bg-white" />}>
           <NavbarSesi />
         </Suspense>

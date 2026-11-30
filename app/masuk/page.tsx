@@ -10,7 +10,7 @@ export const metadata: Metadata = {title: "Masuk Murid"};
 export default async function Masuk() {
     //sudah masuk? tidak perlu melihat formulir lagi
      if ((await bacaToken((await cookies()).get(COOKIE_MURID)?.value, "murid")) !== null) {
-    redirect("/jurnal");
+    redirect("/dasbor");
     }
     return(
         <FormMasuk
