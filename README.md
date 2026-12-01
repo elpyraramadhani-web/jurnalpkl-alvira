@@ -19,8 +19,8 @@ Dibuat untuk Studi Kasus Paket 3: Jurnal PKL.
 | Keterangan | Isi |
 |---|---|
 | Nama aplikasi | Jurnal PKL |
-| Alamat Vercel | ISI: https://nama-proyek-kamu.vercel.app |
-| Repositori GitHub | ISI: https://github.com/nama-akun/jurnalpkl |
+| Alamat Vercel | ISI: https://jurnalpkl-alvira.vercel.app/ |
+| Repositori GitHub | ISI: https://github.com/elpyraramadhani-web/jurnalpkl-alvira |
 | Teknologi | Next.js (App Router), React, TypeScript, Tailwind CSS, Supabase (PostgreSQL), Vercel |
 
 ## 2. Cara menjalankan di laptop
