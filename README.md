@@ -43,7 +43,7 @@ Prasyarat: Node.js, Git, dan akun Supabase milik sendiri.
    |---|---|
    | `SUPABASE_URL` | Alamat proyek Supabase |
    | `SUPABASE_SECRET_KEY` | Kunci rahasia Supabase (hanya dipakai di server) |
-   | `ADMIN_PASSWORD` | Kata sandi login admin, pilih sendiri dan jangan sama dengan kata sandi akun lain |
+   | `ADMIN_PASSWORD` | di server passwordnya: adminjurnalpkl di vercel passwordnya: adminjurnal |
    | `SESSION_SECRET` | Teks acak panjang untuk menandatangani cookie login |
 
    `SESSION_SECRET` dibuat dengan perintah:
