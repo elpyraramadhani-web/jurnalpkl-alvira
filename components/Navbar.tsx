@@ -17,8 +17,8 @@ const menuPeran: Record<PeranNav, { href: string; teks: string }[]> = {
     ],
     murid: [
         { href: "/dasbor", teks: "Dasbor" },
-        { href: "/jurnal", teks: "Jurnal saya" },
-        { href: "/jurnal/baru", teks: "Jurnal baru" },
+        { href: "/jurnal", teks: "Daftar Jurnal" },
+        { href: "/jurnal/baru", teks: "Jurnal Baru" },
         { href: "/profil", teks: "Profil PKL" },
     ],
     admin: [

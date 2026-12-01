@@ -3,10 +3,10 @@ import localFont from "next/font/local";
 import { Suspense } from "react";
 import { cookies } from "next/headers";
 import Navbar from "@/components/Navbar";
+import KerangkaNavbar from "@/components/KerangkaNavbar";
 import { ambilSiswa } from "@/data/ambil";
 import { COOKIE_ADMIN, COOKIE_MURID, bacaToken } from "@/lib/token";
 import "./globals.css";
-import KerangkaNavbar from "@/components/KerangkaNavbar";
 
 const poppins = localFont({
   src: [
@@ -38,7 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="id">
       <body className={`${poppins.className} flex min-h-screen flex-col overflow-x-hidden bg-slate-50 text-slate-800`}>
-        <Suspense fallback={<div className="h-14 border-b bg-white" />}>
+        <Suspense fallback={<KerangkaNavbar />}>
           <NavbarSesi />
         </Suspense>
         <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-8">{children}</main>
@@ -49,7 +49,3 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     </html>
   );
 }
-
-<Suspense fallback={<KerangkaNavbar />}>
-  <NavbarSesi />
-</Suspense>
